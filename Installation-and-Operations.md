@@ -4,17 +4,17 @@
 
 ## Overview
 
-Use the repository bootstrap to restore the pinned Hermes runtime and the MiniCISO overlay. Keep operational details, limits, and exact flags anchored to `INSTALL.md`.
+Use the repository bootstrap to restore the pinned Hermes runtime and the MiniCISO overlay. Keep exact flags, limits, and platform-specific edge cases anchored to `INSTALL.md`.
 
 ## What this guide covers
 
-This page is the user-oriented map for:
+This page is the short operator map for:
 - prerequisites;
 - quick install;
 - platform variants;
 - provider/model setup;
 - bootstrap behavior;
-- verification and smoke testing;
+- validation and smoke testing;
 - update and rollback;
 - common operational issues.
 
@@ -25,7 +25,7 @@ This page is the user-oriented map for:
 ```powershell
 git clone https://github.com/icidade/miniCISO.git
 cd miniCISO
-.\scriptsootstrap.ps1
+.\scripts\bootstrap.ps1
 ```
 
 ### Linux / macOS / WSL
@@ -38,41 +38,40 @@ cd miniCISO
 
 ## Platform notes
 
-- **Windows**: use the PowerShell bootstrap and validation scripts.
-- **Linux/macOS/WSL**: use the Bash scripts.
-- **VPS**: keep private state outside the public repository and review diffs carefully before publishing safe exports.
+- **Windows:** use the PowerShell bootstrap and validation scripts.
+- **Linux/macOS/WSL:** use the Bash scripts.
+- **VPS:** keep private state outside the public repository and review diffs carefully before publishing safe exports.
 
-## Provider/model setup
+## Provider and model setup
 
 Provider setup is interactive because credentials do not belong in Git. MiniCISO assumes the user keeps those credentials in the Hermes environment rather than in this repo.
 
-## Bootstrap summary
+## What bootstrap does
 
-Bootstrap restores the pinned runtime, creates the profile set, installs prompts/templates, prepares the workspace, and runs structural checks.
+Bootstrap restores the pinned runtime, creates the profile set, installs prompts and templates, prepares the workspace, and runs structural checks.
 
-## Offline validation
+## Validate after bootstrap
+
+Offline validation:
 
 ```bash
 ./scripts/validate-repo.sh
 ```
 
-## Online smoke test
+Online smoke test:
 
 ```bash
 ./scripts/smoke-test.sh --online
 ```
 
-Use the online mode only when you want to spend provider tokens to verify profile responses.
+Use online mode only when you want to spend provider tokens to verify profile responses.
 
-## Update
+## Update and rollback
 
-See the canonical update instructions in [`INSTALL.md`](https://github.com/icidade/miniCISO/blob/main/INSTALL.md#updating-the-overlay).
+- Update instructions: [`INSTALL.md#updating-the-overlay`](https://github.com/icidade/miniCISO/blob/main/INSTALL.md#updating-the-overlay)
+- Rollback instructions: [`INSTALL.md#rollback`](https://github.com/icidade/miniCISO/blob/main/INSTALL.md#rollback)
 
-## Rollback
-
-See the canonical rollback section in [`INSTALL.md`](https://github.com/icidade/miniCISO/blob/main/INSTALL.md#rollback).
-
-## Limitations
+## Limits to keep in mind
 
 MiniCISO is an overlay. Some runtime dependencies, provider support, and isolation properties are inherited from Hermes and the host environment.
 

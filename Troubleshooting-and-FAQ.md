@@ -12,9 +12,15 @@ Offline validation checks repository structure and expected public artifacts. On
 
 ## The wiki or repository does not accept push
 
-For the main repository, check token scope, remote URL, and whether the branch is behind `origin/main`.
+For the main repository:
+- check token scope;
+- confirm the remote URL;
+- confirm the branch is not behind `origin/main`.
 
-For the wiki, remember it is a separate Git repository. If `https://github.com/<owner>/<repo>.wiki.git` returns `Repository not found`, the wiki backend may not be materialized yet.
+For the wiki:
+- remember that it is a separate Git repository;
+- if `https://github.com/<owner>/<repo>.wiki.git` returns `Repository not found`, the wiki backend may not be materialized yet;
+- once the wiki exists, treat it like a normal Git remote with its own history.
 
 ## Provider/model is not configured
 
@@ -42,4 +48,4 @@ That is a feature of the workflow, not necessarily a failure of the engagement. 
 
 ## How do I update without publishing private state?
 
-Use the safe self-update path only for allowlisted, non-secret artifacts and review the diff before commit/push.
+Use the safe self-update path only for allowlisted, non-secret artifacts and review the diff before commit and push.

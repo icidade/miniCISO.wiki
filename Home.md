@@ -10,15 +10,17 @@ MiniCISO is:
 - a reproducible overlay, not a fork of Hermes;
 - a public profile set for structured security work;
 - an operating model with explicit delegation, evidence discipline, and QA gates;
-- a documentation and tooling layer that stays versioned with the overlay.
+- a documentation layer that explains how the overlay is meant to be used.
 
 ## What problem it solves
 
-Security work often degrades when context is incomplete, evidence is mixed with inference, or intermediate analysis bypasses quality review. MiniCISO tries to reduce those failure modes by making the workflow explicit:
-- intake and scoping before conclusions;
-- evidence collection before narrative;
-- SME specialization instead of one undifferentiated generalist;
-- mandatory Security QA before final delivery.
+MiniCISO is designed for security work that would otherwise drift into:
+- incomplete scoping;
+- weak separation between evidence and inference;
+- overconfident claims from scanner output or partial recon;
+- inconsistent handoffs between specialists.
+
+Its workflow makes those checks explicit through intake, evidence review, SME delegation, and a mandatory QA gate.
 
 ## What it is not
 
@@ -62,4 +64,12 @@ See [Meet the Staff](Meet-the-Staff) for the public profile catalog.
 - [Meet the Security Staff](Meet-the-Staff)
 - [Run a First Assessment](First-Assessment)
 - [Understand the Architecture](Architecture)
+- [Review the Playbooks](Engagement-Playbooks)
 - [Contribute to the Project](Contribute-to-the-Project)
+
+## Reader paths
+
+- **I want to understand the model first:** start with [Core Concepts](Core-Concepts), then [Architecture](Architecture).
+- **I want to install and try it:** go to [Installation and Operations](Installation-and-Operations), then [First Assessment](First-Assessment).
+- **I want to understand team roles:** go to [Meet the Staff](Meet-the-Staff) and [Engagement Lifecycle](Engagement-Lifecycle).
+- **I want to run a specific kind of review:** start at [Engagement Playbooks](Engagement-Playbooks).
