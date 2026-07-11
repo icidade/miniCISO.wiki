@@ -10,18 +10,6 @@ Start with offline validation and then run the smoke test. If only online mode f
 
 Offline validation checks repository structure and expected public artifacts. Online smoke testing sends a real question to each profile and therefore depends on provider/model credentials.
 
-## The wiki or repository does not accept push
-
-For the main repository:
-- check token scope;
-- confirm the remote URL;
-- confirm the branch is not behind `origin/main`.
-
-For the wiki:
-- remember that it is a separate Git repository;
-- if `https://github.com/<owner>/<repo>.wiki.git` returns `Repository not found`, the wiki backend may not be materialized yet;
-- once the wiki exists, treat it like a normal Git remote with its own history.
-
 ## Provider/model is not configured
 
 Run the bootstrap/setup flow again or configure Hermes separately, then repeat the smoke test.
