@@ -1,0 +1,1 @@
+[Main repository](https://github.com/icidade/miniCISO) · [README](https://github.com/icidade/miniCISO/blob/main/README.md) · [Installation guide](https://github.com/icidade/miniCISO/blob/main/INSTALL.md) · [Security policy](https://github.com/icidade/miniCISO/blob/main/SECURITY.md) · [License](https://github.com/icidade/miniCISO/blob/main/LICENSE)
