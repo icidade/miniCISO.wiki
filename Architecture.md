@@ -4,11 +4,13 @@
 
 ## Overlay, not fork
 
-MiniCISO is a reproducible overlay on top of Hermes Agent. The project keeps Hermes as an upstream dependency and versions MiniCISO prompts, profiles, templates, and policies separately.
+MiniCISO is a reproducible overlay on top of Hermes Agent. The project versions MiniCISO prompts, profiles, templates, and policies separately. It does not vendor Hermes or carry a local runtime patchset.
 
 ## Pinned runtime
 
-The runtime is pinned through `config/hermes-version.env`, which records the Hermes release, resolved commit, and installer hashes used by bootstrap.
+The runtime is pinned through `config/hermes-version.env`, which records the fork repository, resolved commit, and installer hashes used by bootstrap. For v0.7.0 the runtime authority is [`icidade/hermes-agent`](https://github.com/icidade/hermes-agent) at `489c6f2103ccca0ac1fc4f6249c71924ec8f024c`, not a floating branch.
+
+Bootstrap verifies repository, `HEAD`, executable, Python modules, `sys.path`, and `HERMES_HOME`; provenance divergence fails closed. The runtime enforcement layer works with the overlay's mandatory governance skill and Chief-of-Staff configuration. See [Cost & Context Governance](Cost-and-Context-Governance).
 
 ## Profiles
 
@@ -46,7 +48,9 @@ MiniCISO uses hypothesis-oriented selection when large structured artifacts woul
 
 ## Headroom
 
-Headroom is the current selection-first mechanism for structural indexing, query shaping, retrieval-pack generation, and shadow-mode comparison with the raw flow.
+Headroom Phase 1 remains available for structural indexing, query shaping, and deterministic selection-first retrieval. Its execution-output optimizer operates in `shadow` mode: raw output remains authoritative, and a derivative never replaces evidence.
+
+The kill switch, allowlist, and exclusions remain part of the safety boundary. Reports, findings, SARIF, SBOM, proofs of concept, HTTP traces, SME responses, and Security QA responses remain excluded from the optimizer path. Headroom Phase 2 is not part of v0.7.0; this Wiki does not anticipate the v0.7.1 design.
 
 ## QA gate
 

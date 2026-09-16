@@ -45,6 +45,7 @@ MiniCISO runs on top of Hermes Agent. The runtime is pinned by version and commi
 - KAG-oriented pre-submission finding validation
 - post-submission follow-up workflow
 - Headroom/KAG selective retrieval for structured artifact handling
+- Cost & Context Governance with bounded execution, protected QA reserve, and fail-closed enforcement
 - safe public self-update of selected non-secret artifacts
 
 ## Security staff at a glance
@@ -64,6 +65,7 @@ See [Meet the Staff](Meet-the-Staff) for the public profile catalog.
 - [Meet the Security Staff](Meet-the-Staff)
 - [Run a First Assessment](First-Assessment)
 - [Understand the Architecture](Architecture)
+- [Operate Cost & Context Governance](Cost-and-Context-Governance)
 - [Review the Playbooks](Engagement-Playbooks)
 - [Contribute to the Project](Contribute-to-the-Project)
 
@@ -71,5 +73,6 @@ See [Meet the Staff](Meet-the-Staff) for the public profile catalog.
 
 - **I want to understand the model first:** start with [Core Concepts](Core-Concepts), then [Architecture](Architecture).
 - **I want to install and try it:** go to [Installation and Operations](Installation-and-Operations), then [First Assessment](First-Assessment).
+- **I want to control cost, context, tools, and delegation:** go to [Cost & Context Governance](Cost-and-Context-Governance).
 - **I want to understand team roles:** go to [Meet the Staff](Meet-the-Staff) and [Engagement Lifecycle](Engagement-Lifecycle).
 - **I want to run a specific kind of review:** start at [Engagement Playbooks](Engagement-Playbooks).

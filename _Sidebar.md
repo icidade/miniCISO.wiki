@@ -5,6 +5,7 @@
 
 ### Architecture
 - [Architecture](Architecture)
+- [Cost & Context Governance](Cost-and-Context-Governance)
 - [Engagement Lifecycle](Engagement-Lifecycle)
 - [Design Decisions](Design-Decisions)
 

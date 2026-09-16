@@ -22,6 +22,18 @@ Consult [`docs/dependencies-and-configuration.md`](https://github.com/icidade/mi
 
 If selective retrieval stops producing useful packs, fall back to raw-authoritative review and verify whether the current artifact type or hypothesis still benefits from selection-first retrieval.
 
+The Phase 1 execution-output optimizer is intentionally `shadow` mode in v0.7.0. Confirm its kill switch, allowlist, and exclusions before investigating further; reduced output is derivative and never authoritative. Headroom Phase 2 is outside this release.
+
+## Governance stopped further provider or tool work
+
+In `enforce`, invalid identity, decisions, accounting, schema filtering, or persistence fail closed. Check the sanitized checkpoint, partial handoff, affected request in `budget.json`, and the corresponding telemetry transition. If the accounting latch is active, reconcile or discard the incomplete operation before resuming; never mark an unverified provider call successful.
+
+For diagnostic continuation, return the configured governance mode to `observe`. To disable the active controller, use `disabled`. Restart the affected gateway/process and begin a new session after a mode change. See [Cost & Context Governance](Cost-and-Context-Governance).
+
+## Telegram still appears to use the previous release
+
+Merging or tagging the repository does not update a running Telegram gateway. Deploy with the pinned runtime verification enabled, restart the gateway and other long-running processes, then run `/new` once. The command is recommended after deployment/restart, not before every message.
+
 ## KAG did not return enough evidence
 
 Lack of evidence in a retrieval pack is not proof of absence in the source artifact. Escalate to raw review when the decision depends on missing slices.
