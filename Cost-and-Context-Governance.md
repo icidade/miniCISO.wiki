@@ -1,6 +1,6 @@
 # Cost & Context Governance
 
-> This page documents the MiniCISO v0.7.0 operating contract. Canonical references are the [`v0.7.0` README](https://github.com/icidade/miniCISO/blob/v0.7.0/README.md), the [governance design](https://github.com/icidade/miniCISO/blob/v0.7.0/docs/cost-context-governance-design.md), the [governance skill](https://github.com/icidade/miniCISO/blob/v0.7.0/skills/cost-context-governance/SKILL.md), and the runtime pinned in [`config/hermes-version.env`](https://github.com/icidade/miniCISO/blob/v0.7.0/config/hermes-version.env).
+> This page documents the MiniCISO v0.7.6 operating contract. Canonical references are the [`v0.7.6` README](https://github.com/icidade/miniCISO/blob/v0.7.6/README.md), the [governance design](https://github.com/icidade/miniCISO/blob/v0.7.6/docs/cost-context-governance-design.md), the [governance skill](https://github.com/icidade/miniCISO/blob/v0.7.6/skills/cost-context-governance/SKILL.md), and the runtime pinned in [`config/hermes-version.env`](https://github.com/icidade/miniCISO/blob/v0.7.6/config/hermes-version.env).
 
 ## Goal and operational threat model
 
@@ -30,6 +30,8 @@ The selected budget profile can limit total model calls, calls per agent, calls 
 
 A protected QA reserve is calculated separately for model calls and total tokens. Non-QA work cannot consume that reserve in `enforce`; a trusted QA lane can use its allocation but must stop when that allocation is exhausted.
 
+Delegation uses explicit `profile_routes`. The named security SME profiles route to the `sme` governance role, while `security-qa` routes to the protected `qa` role. The runtime validates that QA authority belongs to the QA profile; a delegated lane cannot claim the role merely by supplying untrusted metadata.
+
 The persisted identity chain is:
 
 ```text
@@ -37,6 +39,8 @@ profile -> engagement -> task -> logical call -> attempt -> request
 ```
 
 A retry or compaction attempt keeps the logical-call identity but receives new attempt and request identifiers. Profile, chat, engagement, and task scope are not interchangeable.
+
+For a root session, v0.7.6 binds the profile and session identity to one engagement and persists that mapping. Reconstructing the controller or continuing the same session therefore reuses the engagement instead of silently creating a new budget root. Delegated children inherit the validated engagement identity. Invalid, conflicting, or path-escaping identities fail closed rather than becoming persistence paths.
 
 ## Controlled lifecycle and accounting latch
 
@@ -59,9 +63,18 @@ Before retrying, the original preflight reservation is released. The retry uses 
 
 A compaction persistence failure produces a governed stop and accounting error. An unavailable auxiliary provider does not create a fictional provider call; the pre-dispatch reservation is released.
 
-## Human authorization and Telegram callbacks
+## Human authorization and textual or Telegram decisions
 
-When `enforce` reaches `approval` or `hard_stop`, it creates a request-scoped authorization record before any additional LLM call. An ordinary chat message is not an authorization channel.
+When `enforce` reaches `approval` or `hard_stop`, the gateway creates a request-scoped authorization record and provides its opaque authorization ID. A trusted, authenticated textual control channel can submit exactly one of these commands:
+
+```text
+!budget approve auth-<opaque-id>
+!budget deny auth-<opaque-id>
+```
+
+The gateway intercepts an exact command before the next LLM call. The LLM does not interpret, approve, or deny the decision. Approval applies only to the proposed envelope already persisted with that authorization record; the user cannot replace it with an arbitrary budget or submit a client-defined envelope. The authorization is bound to the authenticated principal, profile, engagement, task, chat, logical call, and request scope.
+
+Authorizations expire and are single-use. Replayed, malformed, expired, superseded, unauthenticated, or out-of-scope commands are rejected. A denial consumes the decision and leaves the paused execution stopped. An ordinary natural-language message, an untrusted event, or text that does not exactly match one of the commands is not a budget authorization decision.
 
 Telegram approval and denial callbacks:
 
@@ -71,7 +84,9 @@ Telegram approval and denial callbacks:
 - derive the decision from the stored envelope instead of accepting a client-supplied replacement;
 - are processed without an LLM call.
 
-Unauthenticated, ambiguous, failed, expired, replayed, or mismatched callbacks deny access. An authorization error does not fall through to allow-all settings, pairing, or another profile's configuration. This preserves isolation across profiles, chats, and tasks, including Telegram DM, group, and forum contexts.
+Textual decisions and Telegram callbacks are one-time operations. Unauthenticated, ambiguous, failed, expired, replayed, superseded, or scope-mismatched decisions deny access. An authorization error or persistence failure does not resume execution and does not fall through to allow-all settings, pairing, or another profile's configuration. This preserves isolation across profiles, engagements, chats, tasks, logical calls, and requests, including Telegram DM, group, and forum contexts.
+
+Telegram inline approval and denial callbacks remain supported. The textual command path uses the same persisted authorization contract but is platform-independent, so another authenticated gateway transport can support it without asking an LLM to interpret the decision.
 
 ## Artifacts and data minimization
 
@@ -83,6 +98,7 @@ Governance stores operational artifacts below the active profile's canonical Her
 
 The principal artifacts are:
 
+- `.session-engagement-index.json` at the configured workspace root for the validated profile/session-to-engagement mapping;
 - `brief.json` for request metadata, selected agents, the envelope, QA reserve, and preserved review fields;
 - `budget.json` for the shared budget, reservations, request states, child allocations, authorizations, and accounting latch;
 - `governance_status.json` for active/disabled state and identity;
@@ -92,7 +108,7 @@ The principal artifacts are:
 
 Persisted governance payloads intentionally omit prompts, tool arguments and results, capability values, callback tokens, authorization headers, and raw exception text. Context and exception details are represented with bounded metadata such as hashes, counts, sizes, categories, fingerprints, and stable internal IDs.
 
-An absent artifact may be created during legitimate initialization. An existing decision-bearing artifact that fails validation is not treated as a fresh default: the error is recorded in sanitized form and the affected provider/tool path fails closed in `enforce`. In `observe`, the condition remains visible without being presented as canonical accounting.
+An absent artifact may be created during legitimate initialization. Existing session mappings, briefs, budgets, authorization records, and other decision-bearing artifacts must have the expected structure, types, identity, and scope. A malformed, unreadable, conflicting, or scope-invalid artifact is not treated as a fresh default: the error is recorded in sanitized form and the affected provider/tool path fails closed in `enforce`. In `observe`, the condition remains visible without being presented as canonical accounting.
 
 ## Rollout, diagnosis, and rollback
 
@@ -105,4 +121,4 @@ Recommended rollout:
 
 If the accounting latch is active, inspect the sanitized checkpoint, partial handoff, affected request state in `budget.json`, and its telemetry transition. Reconcile or discard the incomplete operation before resuming; do not manually mark a provider call successful.
 
-Operational rollback is configuration-only: return to `observe` for diagnostic continuation or to `disabled` to turn off the active controller, then restart the affected runtime processes and begin a new session. v0.7.0 does not define a governance schema migration or a separate rollback command.
+Operational rollback is configuration-only: return to `observe` for diagnostic continuation or to `disabled` to turn off the active controller, then restart the affected runtime processes and begin a new session. v0.7.6 does not define a separate governance rollback command.

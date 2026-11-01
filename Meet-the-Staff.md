@@ -14,6 +14,27 @@ For each profile, focus on four questions:
 - what it returns;
 - what it should not overclaim.
 
+## Trusted delegation profile routing
+
+The Chief-of-Staff configuration assigns delegated profiles to governance roles through `delegation.profile_routes`:
+
+```yaml
+delegation:
+  profile_routes:
+    security-appsec-assessment: sme
+    security-architecture: sme
+    security-threat-modeling: sme
+    security-qa: qa
+```
+
+Specialist profiles use the `sme` governance role. `security-qa` uses the protected `qa` role and its reserved allocation. This role comes from trusted profile configuration, not model-generated text or a child-provided claim.
+
+Delegated children inherit the parent's validated engagement identity, but their budgets, context packages, and toolsets remain bounded. The expected review chain is:
+
+```sql
+specialist SME → security-qa → final result
+```
+
 ## `chief-of-staff`
 - **Mission:** coordinate intake, routing, handoffs, QA enforcement, and final synthesis.
 - **Use it when:** you need scoping, prioritization, cross-SME routing, or a single final answer.

@@ -8,9 +8,11 @@ MiniCISO is a reproducible overlay on top of Hermes Agent. The project versions 
 
 ## Pinned runtime
 
-The runtime is pinned through `config/hermes-version.env`, which records the fork repository, resolved commit, and installer hashes used by bootstrap. For v0.7.0 the runtime authority is [`icidade/hermes-agent`](https://github.com/icidade/hermes-agent) at `489c6f2103ccca0ac1fc4f6249c71924ec8f024c`, not a floating branch.
+The runtime is pinned through `config/hermes-version.env`, which records the fork repository, tag, resolved commit, and installer hashes used by bootstrap. For MiniCISO v0.7.6 the runtime authority is [`icidade/hermes-agent`](https://github.com/icidade/hermes-agent) tag `v0.7.5-fork-pin` at commit `ef4a0006032cbcacbc4376b76943defb1013c268`, not a floating branch.
 
 Bootstrap verifies repository, `HEAD`, executable, Python modules, `sys.path`, and `HERMES_HOME`; provenance divergence fails closed. The runtime enforcement layer works with the overlay's mandatory governance skill and Chief-of-Staff configuration. See [Cost & Context Governance](Cost-and-Context-Governance).
+
+The v0.7.6 integration includes profile-routed delegation, bounded governance context for each child, persistent session-to-engagement identity, exact textual budget authorization, and independent routing to the protected Security QA role.
 
 ## Profiles
 
@@ -22,7 +24,7 @@ The overlay manages a public set of named profiles, including a dedicated `chief
 
 ## SME delegation
 
-SMEs focus on narrower domains. Delegation exists to improve analysis quality and avoid overloading one prompt with every responsibility.
+SMEs focus on narrower domains. Delegation exists to improve analysis quality and avoid overloading one prompt with every responsibility. In v0.7.6, explicit `profile_routes` map the named security SME profiles to the `sme` governance role and `security-qa` to the protected `qa` role before the child is constructed. Each child inherits the validated engagement identity while receiving a bounded budget, context package, and toolset.
 
 ## Workspaces and artifacts
 
@@ -50,11 +52,11 @@ MiniCISO uses hypothesis-oriented selection when large structured artifacts woul
 
 Headroom Phase 1 remains available for structural indexing, query shaping, and deterministic selection-first retrieval. Its execution-output optimizer operates in `shadow` mode: raw output remains authoritative, and a derivative never replaces evidence.
 
-The kill switch, allowlist, and exclusions remain part of the safety boundary. Reports, findings, SARIF, SBOM, proofs of concept, HTTP traces, SME responses, and Security QA responses remain excluded from the optimizer path. Headroom Phase 2 is not part of v0.7.0; this Wiki does not anticipate the v0.7.1 design.
+The kill switch, allowlist, and exclusions remain part of the safety boundary. Reports, findings, SARIF, SBOM, proofs of concept, HTTP traces, SME responses, and Security QA responses remain excluded from the optimizer path. Headroom Phase 2 is not part of v0.7.6.
 
 ## QA gate
 
-The architecture includes a mandatory QA gate for final MiniCISO outputs and a separate GO / RESEARCH / NO-GO gate for external findings.
+The architecture includes a mandatory QA gate for final MiniCISO outputs and a separate GO / RESEARCH / NO-GO gate for external findings. The QA governance role and its model-call and token reserve are protected from non-QA work; only the trusted QA route can consume that allocation.
 
 ## Safe self-update
 
